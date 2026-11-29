@@ -1,0 +1,26 @@
+# secrets & local state
+.streamlit/secrets.toml
+.env
+*.pem
+data/cache/*
+!data/cache/.gitkeep
+data/inbox.jsonl
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+coverage.xml
+build/
+*.egg-info/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# os / editors
+.DS_Store
+.idea/
+.vscode/

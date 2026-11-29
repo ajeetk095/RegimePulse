@@ -1,0 +1,22 @@
+name: Bug report
+description: Something in the app or scripts does not work as described
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened
+      description: Include the page or script, and the message shown.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Where it runs
+      placeholder: Streamlit Community Cloud / local Python 3.12 / Docker
+  - type: markdown
+    attributes:
+      value: Do not paste API keys, passwords or the contents of secrets.toml.

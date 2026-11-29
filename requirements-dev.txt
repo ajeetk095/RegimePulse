@@ -1,0 +1,9 @@
+# Development / report-tooling dependencies (not needed to run the app).
+-r requirements.txt
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.6
+pre-commit==4.7.0
+matplotlib==3.11.2
+reportlab==5.1.2
+pymupdf==2.2

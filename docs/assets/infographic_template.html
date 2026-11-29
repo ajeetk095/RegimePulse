@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{APP}} - one-page summary</title>
+<style>
+  :root { --ink:#0f172a; --muted:#5b6577; --line:#e5e9f0; --indigo:#4f46e5; --cyan:#0891b2; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font:15px/1.55 Inter, system-ui, sans-serif; color:var(--ink); background:#f8fafc; padding:24px 16px; }
+  main { max-width:900px; margin:auto; background:#fff; border:1px solid var(--line); border-radius:18px; padding:28px; }
+  .eyebrow { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--indigo); font-weight:700; }
+  h1 { font-size:28px; letter-spacing:-.02em; margin:4px 0; }
+  h2 { font-size:15px; margin:26px 0 10px; }
+  p.sub, .note { color:var(--muted); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; }
+  .tile { border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .tile b { display:block; font-size:22px; }
+  .tile span { font-size:12px; color:var(--muted); }
+  .eq { background:#eef2ff; border-radius:12px; padding:14px; font-family:ui-monospace, monospace; font-size:13px; overflow-x:auto; }
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 8px; text-align:left; }
+  .ok { color:#06613a; font-weight:700; } .bad { color:#991b1b; font-weight:700; }
+  img { width:100%; height:auto; border:1px solid var(--line); border-radius:12px; }
+  footer { margin-top:24px; font-size:12px; color:var(--muted); border-top:1px solid var(--line); padding-top:12px; }
+  @media print { body { background:#fff; padding:0; } main { border:0; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">{{COURSE}}</div>
+  <h1>{{APP}}</h1>
+  <p class="sub">Volatility and regime risk for Bitcoin. {{N_OBS}} daily returns, {{START}} to {{END}}. It forecasts risk, not price direction.</p>
+
+  <h2>Next-day risk at the end of the sample</h2>
+  <div class="grid">
+    <div class="tile"><b>{{SIGMA}}%</b><span>forecast volatility per day</span></div>
+    <div class="tile"><b>{{VAR95}}%</b><span>1-day 95% VaR</span></div>
+    <div class="tile"><b>{{VAR99}}%</b><span>1-day 99% VaR</span></div>
+    <div class="tile"><b>{{KURT}}</b><span>excess kurtosis of returns</span></div>
+  </div>
+
+  <h2>GARCH(1,1) with Student-t innovations</h2>
+  <div class="eq">sigma^2(t) = {{OMEGA}} + {{ALPHA}} * (r(t-1) - {{MU}})^2 + {{BETA}} * sigma^2(t-1)<br>
+  nu = {{NU}} &nbsp; persistence = {{PERSIST}}</div>
+
+  <h2>Two-state Markov switching</h2>
+  <div class="grid">
+    <div class="tile"><b>{{CALM_SIGMA}}%</b><span>calm sigma, lasts {{CALM_DUR}} days on average</span></div>
+    <div class="tile"><b>{{TURB_SIGMA}}%</b><span>turbulent sigma, lasts {{TURB_DUR}} days on average</span></div>
+    <div class="tile"><b>{{TURB_SHARE}}%</b><span>of days classed turbulent</span></div>
+  </div>
+  <p style="margin-top:12px">{{REGIME_FIGURE}}</p>
+
+  <h2>Out-of-sample VaR backtest ({{TEST_N}} days)</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Distribution</th><th>Level</th><th>Violations / expected</th><th>Kupiec p</th><th>Coverage at 5%</th></tr></thead>
+    <tbody>{{BACKTEST_ROWS}}</tbody>
+  </table></div>
+  <p class="note" style="margin-top:8px">Rejection can mean too many or too few violations: compare the count with the expectation.</p>
+
+  <footer>{{APP}} v{{VERSION}} &middot; {{AUTHOR}} &middot; Educational use only, not financial advice.</footer>
+</main>
+</body>
+</html>

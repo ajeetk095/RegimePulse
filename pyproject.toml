@@ -1,0 +1,36 @@
+[project]
+name = "btc-risk-lab"
+version = "3.1.0"
+description = "Live GARCH(1,1)-t and two-state Markov-switching risk dashboard for Bitcoin"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+
+[project.urls]
+Source = "https://github.com/ajeetk095/btc-risk-lab"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::FutureWarning",
+    "ignore::UserWarning:statsmodels.*",
+]
+
+[tool.coverage.run]
+source = ["core"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 70
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["notebooks"]          # the coursework notebook is kept exactly as submitted
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

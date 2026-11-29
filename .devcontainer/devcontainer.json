@@ -1,0 +1,10 @@
+{
+  "name": "BTC Risk Lab",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "pip install -r requirements-dev.txt",
+  "forwardPorts": [8501],
+  "portsAttributes": { "8501": { "label": "Streamlit app" } },
+  "customizations": {
+    "vscode": { "extensions": ["ms-python.python", "charliermarsh.ruff"] }
+  }
+}

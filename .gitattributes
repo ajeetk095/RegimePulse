@@ -1,2 +1,7 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+* text=auto eol=lf
+Makefile text eol=lf
+*.png binary
+*.pdf binary
+*.pkl binary
+*.ipynb text eol=lf
+*.ipynb linguist-documentation

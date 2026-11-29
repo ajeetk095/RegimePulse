@@ -1,0 +1,254 @@
+{
+  "generated_at": "2026-11-29T17:43:52",
+  "data": {
+    "n_obs": 1884,
+    "window": [
+      "2020-01-02",
+      "2025-02-27"
+    ],
+    "mean_pct": 0.187242183949718,
+    "std_pct": 3.3255728420376145,
+    "skew": -0.5128536982686255,
+    "excess_kurtosis": 11.211642752260856
+  },
+  "unit_roots": [
+    {
+      "series": "price",
+      "adf_stat": -1.0898888051479019,
+      "adf_p": 0.7190872428892068,
+      "kpss_stat": 2.954386652887857,
+      "kpss_p": 0.01
+    },
+    {
+      "series": "log price",
+      "adf_stat": -1.475310476457448,
+      "adf_p": 0.5456876299577383,
+      "kpss_stat": 3.1441223804926772,
+      "kpss_p": 0.01
+    },
+    {
+      "series": "return %",
+      "adf_stat": -14.06166973038141,
+      "adf_p": 3.0487366209695207e-26,
+      "kpss_stat": 0.2093317935217843,
+      "kpss_p": 0.1
+    }
+  ],
+  "garch_t": {
+    "spec": "GARCH(1,1)-t",
+    "mu": 0.0962149034810921,
+    "omega": 0.15072186757157274,
+    "alpha": 0.06578905441320147,
+    "beta": 0.9342109455867985,
+    "nu": 3.1015789426459217,
+    "persistence": 1.0,
+    "at_boundary": true,
+    "n_obs": 1884,
+    "aic": 9301.742589928466,
+    "bic": 9329.448352204148,
+    "loglik": -4645.871294964233,
+    "window": [
+      "2020-01-02",
+      "2025-02-27"
+    ]
+  },
+  "garch_normal": {
+    "spec": "GARCH(1,1)-normal",
+    "mu": 0.2198707332807076,
+    "omega": 0.43772495265446487,
+    "alpha": 0.084439070996534,
+    "beta": 0.881818798579844,
+    "nu": null,
+    "persistence": 0.966257869576378,
+    "at_boundary": false,
+    "n_obs": 1884,
+    "aic": 9693.863835525604,
+    "bic": 9716.02844534615,
+    "loglik": -4842.931917762802,
+    "window": [
+      "2020-01-02",
+      "2025-02-27"
+    ]
+  },
+  "markov": {
+    "mu": [
+      0.07959514644517537,
+      0.37979883178193047
+    ],
+    "sigma2": [
+      2.7143893723488337,
+      25.898706752218136
+    ],
+    "P": [
+      [
+        0.755057050584244,
+        0.244942949415756
+      ],
+      [
+        0.4376492036043062,
+        0.5623507963956937
+      ]
+    ],
+    "turbulent": 1,
+    "quality": "re-estimated on the selected window",
+    "expected_duration": [
+      4.082583321484553,
+      2.2849350387579697
+    ],
+    "n_obs": 1884,
+    "loglik": -4717.380044429339,
+    "window": [
+      "2020-01-02",
+      "2025-02-27"
+    ]
+  },
+  "sample_var": 11.059434727698138,
+  "next_day": {
+    "sigma_pct": 2.796253813017331,
+    "var95_pct": 3.773741403451185,
+    "var99_pct": 7.2760302091703375
+  },
+  "parameter_gap_vs_baseline": {
+    "mu": 0.0,
+    "omega": 0.0,
+    "alpha": 0.0,
+    "beta": 0.0,
+    "nu": 0.0
+  },
+  "ljung_box_p_lag10": {
+    "residuals": 0.04748823877468118,
+    "squared_residuals": 0.611826096718679
+  },
+  "regime": {
+    "turbulent_share_pct": 23.46072186836518,
+    "switches": 580
+  },
+  "backtest_in_sample": [
+    {
+      "distribution": "Student-t",
+      "confidence": 0.95,
+      "n": 1883,
+      "violations": 94,
+      "expected": 94.2,
+      "rate_pct": 4.992033988316516,
+      "kupiec_p": 0.9873424267671712,
+      "christoffersen_p": 0.5416653349464768
+    },
+    {
+      "distribution": "Student-t",
+      "confidence": 0.99,
+      "n": 1883,
+      "violations": 15,
+      "expected": 18.8,
+      "rate_pct": 0.7966011683483802,
+      "kupiec_p": 0.3577349113088997,
+      "christoffersen_p": 0.10728185066155194
+    },
+    {
+      "distribution": "normal",
+      "confidence": 0.95,
+      "n": 1883,
+      "violations": 64,
+      "expected": 94.2,
+      "rate_pct": 3.3988316516197554,
+      "kupiec_p": 0.000735810569952117,
+      "christoffersen_p": 0.9002074472523686
+    },
+    {
+      "distribution": "normal",
+      "confidence": 0.99,
+      "n": 1883,
+      "violations": 22,
+      "expected": 18.8,
+      "rate_pct": 1.168348380244291,
+      "kupiec_p": 0.474532363738395,
+      "christoffersen_p": 0.2575271858699949
+    }
+  ],
+  "out_of_sample": {
+    "train_n": 1318,
+    "test_n": 566,
+    "test_window": [
+      "2023-08-12",
+      "2025-02-27"
+    ],
+    "params": {
+      "spec": "GARCH(1,1)-t",
+      "mu": 0.09869570298707284,
+      "omega": 0.16810954248600668,
+      "alpha": 0.0787738559315952,
+      "beta": 0.9212261440684049,
+      "nu": 3.1589718644513263,
+      "persistence": 1.0,
+      "at_boundary": true,
+      "n_obs": 1318,
+      "aic": 6687.37253977496,
+      "bic": 6713.291893350272,
+      "loglik": -3338.68626988748,
+      "window": [
+        "2020-01-02",
+        "2023-08-11"
+      ]
+    },
+    "train_var": 12.909872782964364,
+    "losses": [
+      {
+        "forecast": "GARCH(1,1)-t",
+        "qlike": 2.934243816274946,
+        "mse": 210.1503803305099
+      },
+      {
+        "forecast": "30-day rolling variance",
+        "qlike": 3.0776389431457485,
+        "mse": 207.7098593553699
+      },
+      {
+        "forecast": "constant training variance",
+        "qlike": 3.0821650602360755,
+        "mse": 240.26613072288842
+      }
+    ],
+    "backtest": [
+      {
+        "distribution": "Student-t",
+        "confidence": 0.95,
+        "n": 566,
+        "violations": 28,
+        "expected": 28.3,
+        "rate_pct": 4.946996466431095,
+        "kupiec_p": 0.953783951510056,
+        "christoffersen_p": 0.6056122843765421
+      },
+      {
+        "distribution": "Student-t",
+        "confidence": 0.99,
+        "n": 566,
+        "violations": 1,
+        "expected": 5.7,
+        "rate_pct": 0.17667844522968199,
+        "kupiec_p": 0.015211548171218862,
+        "christoffersen_p": 0.9525147196480712
+      },
+      {
+        "distribution": "normal",
+        "confidence": 0.95,
+        "n": 566,
+        "violations": 19,
+        "expected": 28.3,
+        "rate_pct": 3.356890459363958,
+        "kupiec_p": 0.05709350635916828,
+        "christoffersen_p": 0.25012393561199847
+      },
+      {
+        "distribution": "normal",
+        "confidence": 0.99,
+        "n": 566,
+        "violations": 4,
+        "expected": 5.7,
+        "rate_pct": 0.7067137809187279,
+        "kupiec_p": 0.4591866019080669,
+        "christoffersen_p": 0.8112346262918171
+      }
+    ]
+  }
+}
