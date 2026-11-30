@@ -19,6 +19,20 @@ TIMEOUT = 45
 MAX_QUESTION_CHARS = 1000
 log = logging.getLogger(__name__)
 
+# shown to the visitor; the provider's own wording only goes to the server log
+HTTP_HINTS = {
+    401: "the API key was rejected",
+    402: "the account or key is out of credits",
+    403: "the request was refused",
+    404: "the model is not available",
+    429: "rate limit reached, try again later",
+}
+
+
+class ProviderError(RuntimeError):
+    """A failure whose message is safe to show on the page."""
+
+
 SYSTEM_PROMPT = """You are the in-app analyst of BTC Risk Lab, a financial-econometrics
 dashboard built by Ajeet Kumar for the MScFE 610 Group Work Project 2 (Group 8665).
 
@@ -161,7 +175,7 @@ def ask(messages: list[dict], page_context: dict | None = None, limited: str | N
     payload = {
         "model": cfg["model"],
         "temperature": 0.4,
-        "max_tokens": 700,
+        "max_tokens": 1500,          # reasoning models spend part of this before answering
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "system", "content": "Page context (authoritative, JSON):\n"
@@ -175,19 +189,24 @@ def ask(messages: list[dict], page_context: dict | None = None, limited: str | N
 
     try:
         r = requests.post(cfg["url"], headers=headers, json=payload, timeout=TIMEOUT)
-        if r.status_code == 429:
-            raise RuntimeError("rate limited by the provider")
-        r.raise_for_status()
+        if r.status_code >= 400:
+            log.warning("AI provider %s, model %s, HTTP %s: %s", cfg["provider"], cfg["model"], r.status_code,
+                        r.text.replace(cfg["key"], "***")[:300])
+            hint = HTTP_HINTS.get(r.status_code, "the provider returned an error")
+            raise ProviderError(f"HTTP {r.status_code}: {hint}")
         j = r.json()
-        text = (j.get("choices") or [{}])[0].get("message", {}).get("content", "").strip()
+        text = ((j.get("choices") or [{}])[0].get("message", {}).get("content") or "").strip()
         if not text:
-            raise RuntimeError("empty completion")
-        return {"answer": text, "provider": cfg["provider"], "model": cfg["model"], "online": True}
+            raise ProviderError("the model sent an empty reply")
+        # a router such as openrouter/free reports which model actually answered
+        return {"answer": text, "provider": cfg["provider"], "model": j.get("model") or cfg["model"],
+                "online": True}
     except Exception as exc:
-        log.warning("AI provider %s failed: %s", cfg["provider"], type(exc).__name__)
+        reason = str(exc) if isinstance(exc, ProviderError) else type(exc).__name__
+        log.warning("AI provider %s failed: %s", cfg["provider"], reason)
         return {"answer": local_answer(question, ctx), "provider": "Built-in explainer",
                 "model": "offline rules", "online": False,
-                "note": f"{cfg['provider']} unavailable ({type(exc).__name__}) — answered locally."}
+                "note": f"{cfg['provider']} unavailable ({reason}) — answered locally."}
 
 
 SUGGESTIONS = {
