@@ -23,15 +23,28 @@ masthead("Contact",
 cfg = config.mail_settings()
 left, right = st.columns([3, 2], gap="large")
 
+FIELDS = ("contact_name", "contact_email", "contact_subject", "contact_message")
+
 with left:
+    # A widget's value can only be changed before the widget is drawn, so a delivered
+    # message asks for a rerun and the fields are emptied here. clear_on_submit=True
+    # would also wipe the text when validation or sending fails.
+    sent = st.session_state.pop("_contact_sent", None)
+    if sent:
+        for field in FIELDS:
+            st.session_state[field] = ""
+
     with st.form("contact", clear_on_submit=False):
-        name = st.text_input("Your name", max_chars=100)
-        email = st.text_input("Your email", max_chars=254)
+        name = st.text_input("Your name", max_chars=100, key="contact_name")
+        email = st.text_input("Your email", max_chars=254, key="contact_email")
         subject = st.text_input("Subject", placeholder="e.g. question about the GARCH specification",
-                                max_chars=150)
-        message = st.text_area("Message", height=180, max_chars=5000)
+                                max_chars=150, key="contact_subject")
+        message = st.text_area("Message", height=180, max_chars=5000, key="contact_message")
         submitted = st.form_submit_button("Send message", type="primary")
     st.caption("Your name, email and message are used only to reply to you.")
+
+    if sent:
+        st.success(sent)
 
     if submitted:
         problem = mail.validate(name, email, message)
@@ -42,7 +55,8 @@ with left:
             st.warning(f"Too many messages just now. Please try again in {limits.human_wait(wait)}, "
                        f"or email {config.DEV_EMAIL} directly.")
         elif (res := mail.send(name, email, subject, message))["delivered"]:
-            st.success(res["detail"])
+            st.session_state["_contact_sent"] = res["detail"]
+            st.rerun()
         elif res["mode"] == "queued":
             st.warning(res["detail"])
             st.markdown(f"[Open this message in your email client]({mail.mailto_link(name, email, subject, message)})")
