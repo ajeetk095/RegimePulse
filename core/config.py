@@ -96,7 +96,7 @@ def chat_settings() -> dict:
                 "provider": "OpenRouter",
                 "url": "https://openrouter.ai/api/v1/chat/completions",
                 "key": openrouter,
-                "model": secret("OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free"),
+                "model": secret("OPENROUTER_MODEL", "openrouter/free"),
             }
         return {
             "provider": "NVIDIA NIM",
