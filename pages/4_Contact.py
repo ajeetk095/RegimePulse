@@ -70,7 +70,6 @@ with right:
     st.markdown(f"- **GitHub** — [ajeetk095]({config.DEV_GITHUB})")
     st.divider()
     if cfg["enabled"]:
-        st.success("Gmail SMTP is configured — messages are delivered immediately.", icon="✅")
     else:
         st.info("Gmail SMTP is not configured on this deployment. Messages are stored locally and "
                 "you are offered a pre-filled email link instead.", icon="ℹ️")
