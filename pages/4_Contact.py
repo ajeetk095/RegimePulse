@@ -68,7 +68,12 @@ with right:
     st.markdown(f"- **Email** — [{config.DEV_EMAIL}](mailto:{config.DEV_EMAIL})")
     st.markdown(f"- **LinkedIn** — [ajeetk095]({config.DEV_LINKEDIN})")
     st.markdown(f"- **GitHub** — [ajeetk095]({config.DEV_GITHUB})")
-    st.divider()
+    if not cfg["enabled"]:
+        st.divider()
+        st.info("Gmail SMTP is not configured on this deployment. Messages are stored locally and "
+                "you are offered a pre-filled email link instead.", icon="ℹ️")
+        with st.expander("How to enable direct delivery"):
+            st.markdown(
                 """
 1. Turn on 2-Step Verification on the Google account.
 2. Visit **myaccount.google.com/apppasswords** and create a 16-character App Password.
