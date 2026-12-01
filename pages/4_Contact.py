@@ -1,4 +1,4 @@
-"""Contact page: Gmail SMTP form with a queue + mailto fallback."""
+"""Developer profile and contact page."""
 from __future__ import annotations
 
 import pathlib
@@ -13,22 +13,52 @@ from core import config, limits, mail  # noqa: E402
 from core.theme import masthead, page_setup  # noqa: E402
 from core.ui import assistant  # noqa: E402
 
-page_setup("Contact", "✉️")
+page_setup("About the Developer", "👋")
 
-masthead("Contact",
-         "Questions about the model, the code or the project? Send a message — it goes straight "
-         "to the author's inbox, or is stored locally if email is not configured.",
-         badge="● get in touch", badge_kind="live")
+masthead(
+    "About the Developer",
+    "Quantitative finance, thoughtful engineering, and practical risk tools — built to make complex ideas useful.",
+    badge="● Open to work · Available immediately",
+    badge_kind="live",
+)
 
-cfg = config.mail_settings()
+st.markdown(
+    """
+    <div style="padding:1.5rem 1.7rem;border-radius:18px;margin:.4rem 0 1.25rem;
+      background:linear-gradient(120deg,#eef2ff 0%,#f0fdfa 100%);border:1px solid #dbe5f4;">
+      <div style="font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#4f46e5;">
+        Quantitative finance · Financial engineering · Applied ML
+      </div>
+      <div style="font-size:1.45rem;font-weight:800;line-height:1.3;margin:.45rem 0;color:#0f172a;">
+        I turn market uncertainty into measurable risk — and quantitative ideas into working systems.
+      </div>
+      <div style="font-size:.98rem;line-height:1.65;color:#475569;max-width:85ch;">
+        I'm Ajeet Kumar, a quantitative-finance aspiring professional in Bangalore. I hold an M.Sc. in
+        Financial Engineering from WorldQuant University (88%), an M.Tech in Computer Science from
+        NSUT (CGPA 7.92), and a B.Tech in Information Technology. I build with Python, C++, and SQL,
+        bringing together portfolio theory, Monte Carlo methods, time-series risk models, and machine learning.
+      </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.markdown("##### From research to real-world systems")
+col1, col2, col3 = st.columns(3, gap="medium")
+with col1:
+    st.markdown("**📈 Quantitative research**\n\nPortfolio optimization, Fama–French factor analysis, covariance denoising, and risk modelling with GARCH and Markov-switching methods.")
+with col2:
+    st.markdown("**🧠 Engineering & applied ML**\n\nBuilt AI-driven computer-vision defect-detection systems during internships at Amul GCMMF and Algo8.ai; comfortable moving from model idea to usable application.")
+with col3:
+    st.markdown("**🏆 Recognition**\n\n1st Place, Algo8 ML Hackathon at IIT Kanpur; felicitated by the President of India for academic excellence.")
+
+st.success("**Open to full-time opportunities in quantitative research and financial engineering · Available immediately.**")
+
 left, right = st.columns([3, 2], gap="large")
-
 FIELDS = ("contact_name", "contact_email", "contact_subject", "contact_message")
 
 with left:
-    # A widget's value can only be changed before the widget is drawn, so a delivered
-    # message asks for a rerun and the fields are emptied here. clear_on_submit=True
-    # would also wipe the text when validation or sending fails.
+    st.markdown("##### Let’s talk")
     sent = st.session_state.pop("_contact_sent", None)
     if sent:
         for field in FIELDS:
@@ -37,11 +67,13 @@ with left:
     with st.form("contact", clear_on_submit=False):
         name = st.text_input("Your name", max_chars=100, key="contact_name")
         email = st.text_input("Your email", max_chars=254, key="contact_email")
-        subject = st.text_input("Subject", placeholder="e.g. question about the GARCH specification",
-                                max_chars=150, key="contact_subject")
-        message = st.text_area("Message", height=180, max_chars=5000, key="contact_message")
-        submitted = st.form_submit_button("Send message", type="primary")
-    st.caption("Your name, email and message are used only to reply to you.")
+        subject = st.text_input(
+            "Subject", placeholder="e.g. Quant research opportunity", max_chars=150,
+            key="contact_subject",
+        )
+        message = st.text_area("Message", height=150, max_chars=5000, key="contact_message")
+        submitted = st.form_submit_button("✉️ Send a message", type="primary")
+    st.caption("Your details are used only to respond to your message.")
 
     if sent:
         st.success(sent)
@@ -52,36 +84,40 @@ with left:
         if problem:
             st.error(problem)
         elif wait:
-            st.warning(f"Too many messages just now. Please try again in {limits.human_wait(wait)}, "
-                       f"or email {config.DEV_EMAIL} directly.")
+            st.warning(
+                f"Too many messages just now. Please try again in {limits.human_wait(wait)}, "
+                f"or email {config.DEV_EMAIL} directly."
+            )
         elif (res := mail.send(name, email, subject, message))["delivered"]:
             st.session_state["_contact_sent"] = res["detail"]
             st.rerun()
         elif res["mode"] == "queued":
             st.warning(res["detail"])
-            st.markdown(f"[Open this message in your email client]({mail.mailto_link(name, email, subject, message)})")
+            st.markdown(
+                f"[Open this message in your email client]"
+                f"({mail.mailto_link(name, email, subject, message)})"
+            )
         else:
             st.error(res["detail"])
 
 with right:
-    st.markdown("##### Direct channels")
-    st.markdown(f"- **Email** — [{config.DEV_EMAIL}](mailto:{config.DEV_EMAIL})")
-    st.markdown(f"- **LinkedIn** — [ajeetk095]({config.DEV_LINKEDIN})")
-    st.markdown(f"- **GitHub** — [ajeetk095]({config.DEV_GITHUB})")
+    st.markdown("##### Find me online")
+    st.markdown(f"- **Email** · [{config.DEV_EMAIL}](mailto:{config.DEV_EMAIL})")
+    st.markdown(f"- **LinkedIn** · [Connect with Ajeet]({config.DEV_LINKEDIN})")
+    st.markdown(f"- **GitHub** · [Explore my work]({config.DEV_GITHUB})")
+    st.link_button(
+        "Hire me · Start a conversation",
+        f"mailto:{config.DEV_EMAIL}?subject=Quantitative%20Finance%20Opportunity",
+        type="primary",
+        width="stretch",
+    )
+    cfg = config.mail_settings()
     if not cfg["enabled"]:
-        st.divider()
-        st.info("Gmail SMTP is not configured on this deployment. Messages are stored locally and "
-                "you are offered a pre-filled email link instead.", icon="ℹ️")
-        with st.expander("How to enable direct delivery"):
-            st.markdown(
-                """
-1. Turn on 2-Step Verification on the Google account.
-2. Visit **myaccount.google.com/apppasswords** and create a 16-character App Password.
-3. Put it in `.streamlit/secrets.toml` (never commit that file — it is git-ignored):
-""")
-            st.code('GMAIL_ADDRESS      = "you@gmail.com"\n'
-                    'GMAIL_APP_PASSWORD = "abcd efgh ijkl mnop"\n'
-                    'CONTACT_TO         = "you@gmail.com"', language="toml")
+        st.info(
+            "Direct message delivery is not configured on this deployment. "
+            "Use the email link above or the pre-filled email option after submitting.",
+            icon="ℹ️",
+        )
 
 # Stored messages contain visitors' names and emails: show them only when the owner opts in.
 show_inbox = (config.secret("SHOW_INBOX", "") or "").lower() in ("1", "true", "yes")
@@ -89,10 +125,16 @@ queued = mail.inbox_tail(5) if show_inbox else []
 if queued:
     st.divider()
     with st.expander(f"Locally stored messages ({len(queued)})"):
-        for q in queued:
-            st.text(f"{q.get('subject', '(no subject)')} — {q.get('name')} <{q.get('email')}> · {q.get('at')}")
-            st.text(q.get("message", "")[:300])
+        for item in queued:
+            st.text(
+                f"{item.get('subject', '(no subject)')} — {item.get('name')} "
+                f"<{item.get('email')}> · {item.get('at')}"
+            )
+            st.text(item.get("message", "")[:300])
 
 st.divider()
-assistant("contact", {"dev_email": config.DEV_EMAIL, "smtp_enabled": cfg["enabled"]},
-          title="Ask before you write")
+assistant(
+    "contact",
+    {"dev_email": config.DEV_EMAIL, "smtp_enabled": config.mail_settings()["enabled"]},
+    title="Ask before you reach out",
+)

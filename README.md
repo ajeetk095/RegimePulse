@@ -33,8 +33,9 @@ to the committed CSVs, then to a synthetic demo path, and says which one it is s
 | Simulator | Re-estimate on a recent window, apply a shock, Monte-Carlo the horizon |
 | Market data | Source status, optional providers, headlines, raw bars |
 | Model lab | Unit roots, cointegration/ECM/VAR, regimes, VIF/PCA/ridge, feature extraction |
-| Contact | Gmail SMTP form with a local-queue and `mailto:` fallback |
+| About the Developer | Quant-finance profile, availability, direct contact and hiring links |
 | About | Equations, parameters, limitations |
+| Research & Methodology | Project goal and brief, modelling choices, report and submitted notebook downloads |
 
 Each page has an assistant. With an OpenRouter or NVIDIA NIM key it calls that model; otherwise a
 built-in rule-based explainer answers from the numbers on the page.
@@ -86,11 +87,12 @@ make refresh       # re-download the data CSVs
 
 ```
 app.py       dashboard            core/       config, theme, model, research, data, signals,
-pages/       five more pages                  chat, mail, limits, ui
-tests/       pytest suite         scripts/    doctor, refresh, train, validate, figures, report, poster
-model/       model.pkl            data/       price CSVs and cache
-report/      generated outputs    docs/       model, research, validation, configuration, deployment
-notebooks/   submitted coursework .github/    CI, Dependabot, templates
+pages/       six app pages                   chat, mail, limits, ui
+assets/      submitted report, brief, notebook, profile image
+report/      generated outputs    docs/      model, research, validation, configuration, deployment
+notebooks/   submitted coursework .github/   CI, Dependabot, templates
+tests/       pytest suite         scripts/   doctor, refresh, train, validate, figures, report, poster
+model/       model.pkl             data/      price CSVs and cache
 ```
 
 ## Author
