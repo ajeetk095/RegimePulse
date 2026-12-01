@@ -1,11 +1,10 @@
 services:
   app:
     build: .
-    image: btc-risk-lab:3.1.0
+    image: regimepulse:3.1.0
     ports:
       - "8501:8501"
     env_file:
-      # optional: KEY=value lines, same names as .streamlit/secrets.toml.example
       - path: .env
         required: false
     volumes:

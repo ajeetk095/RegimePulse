@@ -1,22 +1,18 @@
 [project]
-name = "btc-risk-lab"
+name = "regimepulse"
 version = "3.1.0"
-description = "Live GARCH(1,1)-t and two-state Markov-switching risk dashboard for Bitcoin"
+description = "Interactive Bitcoin risk dashboard using GARCH-t volatility and Markov-switching regimes"
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
 
 [project.urls]
-Source = "https://github.com/ajeetk095/btc-risk-lab"
+Source = "https://github.com/ajeetk095/RegimePulse"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers"
-filterwarnings = [
-    "ignore::DeprecationWarning",
-    "ignore::FutureWarning",
-    "ignore::UserWarning:statsmodels.*",
-]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning", "ignore::UserWarning:statsmodels.*"]
 
 [tool.coverage.run]
 source = ["core"]
@@ -29,7 +25,7 @@ fail_under = 70
 [tool.ruff]
 line-length = 110
 target-version = "py312"
-extend-exclude = ["notebooks"]          # the coursework notebook is kept exactly as submitted
+extend-exclude = ["notebooks"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
